@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOHAN INC // DIGITAL SMM UNDERGROUND</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-black: #090a0f;
+            --card-dark: #12151f;
+            --light-red: #ff4757;
+            --light-blue: #00d2ff;
+            --text-main: #f1f2f6;
+            --text-muted: #a4b0be;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            font-family: 'Rajdhani', sans-serif;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(255, 71, 87, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(0, 210, 255, 0.12) 0%, transparent 40%),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 25px 5%;
+            border-bottom: 2px solid var(--light-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(9, 10, 15, 0.9);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 210, 255, 0.2);
+        }
+
+        .brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: var(--text-main);
+            text-shadow: 2px 2px 0px var(--light-red), -2px -2px 0px var(--light-blue);
+            text-transform: uppercase;
+        }
+
+        .status-badge {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            padding: 5px 12px;
+            border: 1px solid var(--light-red);
+            color: var(--light-red);
+            background: rgba(255, 71, 87, 0.1);
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+        }
+
+        main {
+            flex: 1;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .hero { text-align: center; margin-bottom: 50px; }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span.red { color: var(--light-red); text-shadow: 0 0 15px rgba(255, 71, 87, 0.6); }
+        .hero h1 span.blue { color: var(--light-blue); text-shadow: 0 0 15px rgba(0, 210, 255, 0.6); }
+
+        .hero p {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .punk-card {
+            background: var(--card-dark);
+            border: 2px solid var(--light-blue);
+            padding: 30px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px));
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.15);
+        }
+
+        .punk-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--light-red);
+            box-shadow: 0 0 30px rgba(255, 71, 87, 0.4);
+        }
+
+        .punk-card::before {
+            content: "SYS.01 // ACTIVE";
+            position: absolute;
+            top: 10px;
+            right: 30px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--light-blue);
+        }
+
+        .punk-card:hover::before { color: var(--light-red); }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--light-red);
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
+        }
+
+        .punk-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .punk-card p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+        }
+
+        .btn-punk {
+            display: inline-block;
+            width: 100%;
+            padding: 14px 20px;
+            background: linear-gradient(90deg, var(--light-red), #d63031);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .btn-punk:hover {
+            background: linear-gradient(90deg, var(--light-blue), #0984e3);
+            color: #000;
+            box-shadow: 0 0 15px var(--light-blue);
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 6, 10, 0.88);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-box {
+            background: var(--card-dark);
+            border: 2px solid var(--light-red);
+            width: 100%;
+            max-width: 520px;
+            padding: 30px;
+            position: relative;
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+            box-shadow: 0 0 40px rgba(255, 71, 87, 0.3);
+            animation: glitchIn 0.25s ease-out;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        @keyframes glitchIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed var(--light-blue);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--light-blue);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .close-btn {
+            background: none;
+            border: 1px solid var(--light-red);
+            color: var(--light-red);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.1rem;
+            padding: 2px 10px;
+            cursor: pointer;
+        }
+
+        .close-btn:hover { background: var(--light-red); color: #fff; }
+
+        .step-label {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--light-red);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option-grid.three-col { grid-template-columns: repeat(3, 1fr); }
+
+        .select-btn {
+            background: #1a1f2e;
+            border: 1px solid var(--light-blue);
+            color: var(--text-main);
+            padding: 14px 10px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+        }
+
+        .select-btn i { font-size: 1.4rem; color: var(--light-blue); }
+
+        .select-btn:hover, .select-btn.selected {
+            background: var(--light-red);
+            border-color: var(--light-red);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
+        }
+
+        .select-btn:hover i, .select-btn.selected i { color: #fff; }
+
+        .price-tag {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.95rem;
+            color: var(--light-blue);
+        }
+
+        .select-btn.selected .price-tag, .select-btn:hover .price-tag { color: #fff; }
+
+        .manual-box {
+            background: #0d1017;
+            border: 1px dashed var(--light-blue);
+            padding: 15px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .manual-box.active { display: block; }
+
+        .punk-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #090a0f;
+            border: 1px solid var(--light-blue);
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            margin-top: 6px;
+            outline: none;
+        }
+
+        .punk-input:focus {
+            border-color: var(--light-red);
+            box-shadow: 0 0 10px rgba(255, 71, 87, 0.4);
+        }
+
+        .calc-preview {
+            margin-top: 10px;
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--light-blue);
+            font-size: 0.95rem;
+        }
+
+        .checkout-section {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 18px;
+            margin-top: 10px;
+        }
+
+        .summary-box {
+            background: rgba(0, 210, 255, 0.08);
+            border-left: 3px solid var(--light-blue);
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .summary-box span { color: var(--light-red); font-weight: bold; }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 15px 0 20px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            accent-color: var(--light-red);
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            cursor: pointer;
+        }
+
+        .checkbox-group a { color: var(--light-blue); text-decoration: underline; cursor: pointer; }
+
+        .btn-back {
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-muted);
+            padding: 8px 14px;
+            font-family: 'Share Tech Mono', monospace;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+        }
+
+        .btn-back:hover { border-color: var(--light-blue); color: var(--light-blue); }
+
+        .wa-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #090a0f;
+            border: 2px solid var(--light-blue);
+            color: var(--light-blue);
+            padding: 12px 18px;
+            clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            z-index: 999;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+            transition: 0.3s;
+        }
+
+        .wa-float i { font-size: 1.5rem; color: #25D366; }
+
+        .wa-float:hover {
+            border-color: var(--light-red);
+            color: #fff;
+            background: var(--light-red);
+            box-shadow: 0 0 25px rgba(255, 71, 87, 0.6);
+        }
+
+        footer {
+            background: #06070a;
+            border-top: 2px solid var(--light-red);
+            padding: 30px 5%;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--light-blue);
+            text-decoration: none;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--light-red); text-shadow: 0 0 8px var(--light-red); }
+
+        .copyright {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .legal-content { font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); }
+
+        .legal-content h4 {
+            color: var(--light-red);
+            font-family: 'Orbitron', sans-serif;
+            margin: 12px 0 5px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">FLOHAN <span style="color: var(--light-red);">INC</span></div>
+        <div class="status-badge">● SYSTEM ONLINE // 24/7</div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>BOOST YOUR <span class="red">SOCIAL</span> <span class="blue">POWER</span></h1>
+            <p>// Solusi instan optimasi kredibilitas akun & interaksi media sosial. Cepat, aman tanpa password, diproses langsung ke target link Anda.</p>
+        </section>
+
+        <section class="catalog-grid">
+            <div class="punk-card" onclick="openOrderModal()">
+                <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h2>1. SUPPORT SOCIAL MEDIA (SMM)</h2>
+                <p>Layanan suntik Follower, Like, dan Views untuk Instagram, Facebook, TikTok, dan Shopee. Harga flat mulai Rp 10k & bebas tentukan jumlah manual.</p>
+                <button class="btn-punk">AKSES KATALOG SMM <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalTitle">// PILIH PLATFORM</h3>
+                <button class="close-btn" onclick="closeOrderModal()">[X]</button>
+            </div>
+
+            <div id="step1">
+                <span class="step-label">STEP 01 // TARGET PLATFORM:</span>
+                <div class="option-grid">
+                    <button class="select-btn" onclick="selectPlatform('Instagram')">
+                        <i class="fa-brands fa-instagram"></i>
+                        <span>Instagram</span>
+                    </button>
+                    <button class="select-btn" onclick="selectPlatform('Facebook')">
+                        <i class="fa-brands fa-facebook"></i>
+                        <span>Facebook</span>
+                    </button>
+                    <button class="select-btn" onclick="selectPlatform('TikTok')">
+                        <i class="fa-brands fa-tiktok"></i>
+                        <span>TikTok</span>
+                    </button>
+                    <button class="select-btn" onclick="selectPlatform('Shopee')">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Shopee</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="step2" style="display: none;">
+                <button class="btn-back" onclick="goToStep(1)">&lt; KEMBALI KE PLATFORM</button>
+                <span class="step-label">STEP 02 // PILIH JENIS LAYANAN (<span id="lblPlatform"></span>):</span>
+                <div class="option-grid three-col">
+                    <button class="select-btn" onclick="selectService('Follower')">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Follower</span>
+                    </button>
+                    <button class="select-btn" onclick="selectService('Like')">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Like</span>
+                    </button>
+                    <button class="select-btn" onclick="selectService('Views')">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>Views</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="step3" style="display: none;">
+                <button class="btn-back" onclick="goToStep(2)">&lt; KEMBALI KE LAYANAN</button>
+                <span class="step-label">STEP 03 // PILIH JUMLAH & HARGA:</span>
+                <div class="option-grid">
+                    <button class="select-btn price-opt" onclick="selectPackage(100, 10000, this)">
+                        <span>100 <small class="srv-name"></small></span>
+                        <span class="price-tag">Rp. 10k</span>
+                    </button>
+                    <button class="select-btn price-opt" onclick="selectPackage(500, 50000, this)">
+                        <span>500 <small class="srv-name"></small></span>
+                        <span class="price-tag">Rp. 50k</span>
+                    </button>
+                    <button class="select-btn price-opt" onclick="selectPackage(1000, 100000, this)">
+                        <span>1000 <small class="srv-name"></small></span>
+                        <span class="price-tag">Rp. 100k</span>
+                    </button>
+                    <button class="select-btn price-opt" onclick="enableManualInput(this)">
+                        <span>Masukan Manual</span>
+                        <span class="price-tag">Kelipatan Rp 100/pcs</span>
+                    </button>
+                </div>
+
+                <div class="manual-box" id="manualBox">
+                    <label style="font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; color: var(--light-blue);">
+                        MASUKAN JUMLAH TARGET (Min. 100, Kelipatan 100):
+                    </label>
+                    <input type="number" id="manualQty" class="punk-input" placeholder="Contoh: 200, 300, 1500..." min="100" step="100" oninput="calculateManual()">
+                    <div class="calc-preview" id="manualCalcText">Total Harga: Rp 0</div>
+                </div>
+            </div>
+
+            <div id="step4" class="checkout-section" style="display: none;">
+                <div class="summary-box">
+                    TARGET: <span id="sumPlatform">-</span> | <span id="sumService">-</span><br>
+                    JUMLAH: <span id="sumQty">0</span><br>
+                    TOTAL BAYAR: <span id="sumPrice" style="font-size: 1.1rem; color: var(--light-blue);">Rp 0</span>
+                </div>
+
+                <label style="font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; color: var(--text-main);">
+                    MASUKAN LINK PROFIL / POSTINGAN MEDIA SOSIAL:
+                </label>
+                <input type="url" id="targetLink" class="punk-input" placeholder="https://instagram.com/username atau link video..." required>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agreeTos">
+                    <label for="agreeTos">
+                        Saya menyetujui <a onclick="openLegalModal('terms')">Syarat & Ketentuan</a> dan memastikan akun tidak di-private selama proses pengerjaan.
+                    </label>
+                </div>
+
+                <button class="btn-punk" id="payBtn" onclick="prosesPembayaran()">
+                    <i class="fa-solid fa-lock"></i> BAYAR SEKARANG
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="legalModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="legalTitle">// LEGAL DOCS</h3>
+                <button class="close-btn" onclick="closeLegalModal()">[X]</button>
+            </div>
+            <div class="legal-content" id="legalBody"></div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/628212634682?text=Halo%20Admin%20Flohan%20Inc,%20saya%20butuh%20bantuan%20terkait%20layanan%20SMM." target="_blank" class="wa-float">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>SUPPORT // HELP</span>
+    </a>
+
+    <footer>
+        <div class="footer-links">
+            <a onclick="openLegalModal('terms')">Terms and Condition</a>
+            <a onclick="openLegalModal('refund')">Refund Policy</a>
+            <a onclick="openLegalModal('privacy')">Privacy Policy</a>
+        </div>
+        <div class="copyright">
+            &copy; 2026 FLOHAN INC. ALL RIGHTS RESERVED // UNDERGROUND DIGITAL NETWORK
+        </div>
+    </footer>
+    <script>
+        let orderData = {
+            platform: '',
+            service: '',
+            qty: 0,
+            price: 0
+        };
+
+        const UNIT_PRICE = 100;
+
+        function openOrderModal() {
+            document.getElementById('orderModal').classList.add('active');
+            goToStep(1);
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('active');
+        }
+
+        function goToStep(step) {
+            document.getElementById('step1').style.display = step === 1 ? 'block' : 'none';
+            document.getElementById('step2').style.display = step === 2 ? 'block' : 'none';
+            document.getElementById('step3').style.display = step === 3 ? 'block' : 'none';
+            
+            if (step < 3) {
+                document.getElementById('step4').style.display = 'none';
+            }
+
+            const titles = {
+                1: '// PILIH PLATFORM',
+                2: '// PILIH LAYANAN',
+                3: '// PILIH PAKET & LINK'
+            };
+            document.getElementById('modalTitle').innerText = titles[step];
+        }
+
+        function selectPlatform(platformName) {
+            orderData.platform = platformName;
+            document.getElementById('lblPlatform').innerText = platformName.toUpperCase();
+            goToStep(2);
+        }
+
+        function selectService(serviceName) {
+            orderData.service = serviceName;
+            document.querySelectorAll('.srv-name').forEach(el => el.innerText = serviceName);
+            
+            document.querySelectorAll('.price-opt').forEach(btn => btn.classList.remove('selected'));
+            document.getElementById('manualBox').classList.remove('active');
+            document.getElementById('step4').style.display = 'none';
+            
+            goToStep(3);
+        }
+
+        function selectPackage(qty, price, btnElement) {
+            document.querySelectorAll('.price-opt').forEach(btn => btn.classList.remove('selected'));
+            btnElement.classList.add('selected');
+            document.getElementById('manualBox').classList.remove('active');
+
+            orderData.qty = qty;
+            orderData.price = price;
+            updateCheckoutSummary();
+        }
+
+        function enableManualInput(btnElement) {
+            document.querySelectorAll('.price-opt').forEach(btn => btn.classList.remove('selected'));
+            btnElement.classList.add('selected');
+            document.getElementById('manualBox').classList.add('active');
+            document.getElementById('step4').style.display = 'none';
+            document.getElementById('manualQty').value = '';
+            document.getElementById('manualCalcText').innerText = 'Total Harga: Rp 0';
+            document.getElementById('manualQty').focus();
+        }
+
+        function calculateManual() {
+            const rawVal = parseInt(document.getElementById('manualQty').value);
+            const calcText = document.getElementById('manualCalcText');
+
+            if (isNaN(rawVal) || rawVal < 100) {
+                calcText.innerText = 'Minimal order 100 (berlaku kelipatan 100)';
+                document.getElementById('step4').style.display = 'none';
+                return;
+            }
+
+            if (rawVal % 100 !== 0) {
+                calcText.innerText = 'Harap masukan angka kelipatan 100 (Contoh: 200, 300, 500)';
+                document.getElementById('step4').style.display = 'none';
+                return;
+            }
+
+            const totalHarga = rawVal * UNIT_PRICE;
+            orderData.qty = rawVal;
+            orderData.price = totalHarga;
+
+            calcText.innerText = `Total Harga: Rp ${totalHarga.toLocaleString('id-ID')}`;
+            updateCheckoutSummary();
+        }
+
+        function updateCheckoutSummary() {
+            document.getElementById('sumPlatform').innerText = orderData.platform;
+            document.getElementById('sumService').innerText = orderData.service;
+            document.getElementById('sumQty').innerText = `${orderData.qty.toLocaleString('id-ID')} ${orderData.service}`;
+            document.getElementById('sumPrice').innerText = `Rp ${orderData.price.toLocaleString('id-ID')}`;
+            document.getElementById('step4').style.display = 'block';
+        }
+
+        async function prosesPembayaran() {
+            const link = document.getElementById('targetLink').value.trim();
+            const isAgreed = document.getElementById('agreeTos').checked;
+            const payBtn = document.getElementById('payBtn');
+
+            if (!link) {
+                alert('Harap masukan link profil atau postingan media sosial Anda!');
+                return;
+            }
+
+            if (!isAgreed) {
+                alert('Anda harus mencentang persetujuan Syarat & Ketentuan terlebih dahulu.');
+                return;
+            }
+
+            payBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> MEMPROSES GATEWAY...';
+            payBtn.disabled = true;
+
+            try {
+                await fetch("https://formsubmit.co/ajax/spirexdotcom@gmail.com", {
+                    method: "POST",
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: `ORDER BARU FLOHAN INC - ${orderData.platform} (${orderData.service})`,
+                        Platform: orderData.platform,
+                        Layanan: orderData.service,
+                        Jumlah: orderData.qty,
+                        Total_Nominal: `Rp ${orderData.price.toLocaleString('id-ID')}`,
+                        Link_Profil_Target: link,
+                        Status: "Menunggu Konfirmasi Pembayaran Gateway"
+                    })
+                });
+            } catch (err) {
+                console.log("Notifikasi email berjalan di background");
+            }
+
+            // Ganti URL di bawah ini dengan link payment gateway Anda
+            const paymentGatewayBaseURL = "https://link-payment-gateway-anda.com/pay"; 
+            const checkoutURL = `${paymentGatewayBaseURL}?amount=${orderData.price}&item=${encodeURIComponent(orderData.platform + ' ' + orderData.service + ' ' + orderData.qty)}&target=${encodeURIComponent(link)}`;
+
+            alert(`Data pesanan terkirim!\nNominal Tagihan: Rp ${orderData.price.toLocaleString('id-ID')}\nAnda akan diarahkan ke halaman pembayaran.`);
+            
+            // Hapus komentar di bawah ini jika URL payment gateway sudah diisi
+            // window.location.href = checkoutURL;
+
+            payBtn.innerHTML = '<i class="fa-solid fa-lock"></i> BAYAR SEKARANG';
+            payBtn.disabled = false;
+        }
+
+        const legalTexts = {
+            terms: {
+                title: '// TERMS AND CONDITION',
+                content: `
+                    <h4>1. Ketentuan Umum</h4>
+                    <p>Dengan melakukan pemesanan di FLOHAN INC, Anda dianggap telah membaca dan menyetujui seluruh aturan layanan kami.</p>
+                    <h4>2. Syarat Akun Target</h4>
+                    <p>Akun media sosial wajib bersifat PUBLIK (tidak di-private) selama proses pengerjaan berlangsung. Perubahan username saat proses berjalan dapat menyebabkan pesanan gagal tanpa pengembalian dana.</p>
+                    <h4>3. Waktu Pengerjaan</h4>
+                    <p>Pesanan diproses secara manual & bertahap maksimal 1x24 jam setelah pembayaran terverifikasi.</p>
+                `
+            },
+            refund: {
+                title: '// REFUND POLICY',
+                content: `
+                    <h4>1. Kebijakan Pengembalian Dana</h4>
+                    <p>Dana yang sudah dibayarkan tidak dapat dikembalikan (Non-Refundable) apabila kesalahan berasal dari pembeli (seperti salah input link profil atau akun di-private).</p>
+                    <h4>2. Kegagalan Sistem</h4>
+                    <p>Refund 100% hanya berlaku apabila pihak FLOHAN INC tidak dapat memproses pesanan melebihi batas waktu 3x24 jam.</p>
+                `
+            },
+            privacy: {
+                title: '// PRIVACY POLICY',
+                content: `
+                    <h4>1. Keamanan Data</h4>
+                    <p>FLOHAN INC tidak pernah meminta password atau akses login akun media sosial Anda. Kami hanya membutuhkan link profil/postingan publik.</p>
+                    <h4>2. Kerahasiaan Klien</h4>
+                    <p>Seluruh riwayat pemesanan dan link profil pembeli dijaga kerahasiaannya dan tidak dibagikan kepada pihak ketiga mana pun.</p>
+                `
+            }
+        };
+
+        function openLegalModal(type) {
+            document.getElementById('legalTitle').innerText = legalTexts[type].title;
+            document.getElementById('legalBody').innerHTML = legalTexts[type].content;
+            document.getElementById('legalModal').classList.add('active');
+        }
+
+        function closeLegalModal() {
+            document.getElementById('legalModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
