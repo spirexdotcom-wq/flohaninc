@@ -15,6 +15,8 @@
             --light-blue: #00d2ff;
             --text-main: #f1f2f6;
             --text-muted: #a4b0be;
+            --success-green: #2ed573;
+            --warning-yellow: #ffa502;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -35,13 +37,14 @@
             overflow-x: hidden;
         }
 
+        /* HEADER & HAMBURGER MENU (STRIP 3) */
         header {
-            padding: 25px 5%;
+            padding: 20px 5%;
             border-bottom: 2px solid var(--light-blue);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(9, 10, 15, 0.9);
+            background: rgba(9, 10, 15, 0.95);
             backdrop-filter: blur(8px);
             position: sticky;
             top: 0;
@@ -51,7 +54,7 @@
 
         .brand {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.8rem;
+            font-size: 1.6rem;
             font-weight: 900;
             letter-spacing: 3px;
             color: var(--text-main);
@@ -59,29 +62,117 @@
             text-transform: uppercase;
         }
 
-        .status-badge {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 0.85rem;
-            padding: 5px 12px;
-            border: 1px solid var(--light-red);
-            color: var(--light-red);
-            background: rgba(255, 71, 87, 0.1);
-            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
         }
 
+        .user-wallet-pill {
+            display: none;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            padding: 6px 12px;
+            border: 1px solid var(--light-blue);
+            background: rgba(0, 210, 255, 0.1);
+            color: var(--light-blue);
+            cursor: pointer;
+            clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+        }
+
+        .hamburger-btn {
+            background: #12151f;
+            border: 2px solid var(--light-red);
+            color: var(--light-red);
+            width: 44px;
+            height: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+            clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+        }
+
+        .hamburger-btn span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--light-red);
+            transition: 0.2s;
+        }
+
+        .hamburger-btn:hover {
+            background: var(--light-red);
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.6);
+        }
+
+        .hamburger-btn:hover span { background: #fff; }
+
+        /* DROPDOWN MENU STRIP 3 */
+        .nav-dropdown {
+            display: none;
+            position: absolute;
+            top: 52px;
+            right: 0;
+            width: 240px;
+            background: var(--card-dark);
+            border: 2px solid var(--light-blue);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+            z-index: 200;
+            clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+        }
+
+        .nav-dropdown.show { display: block; animation: glitchIn 0.2s ease-out; }
+
+        .nav-user-info {
+            padding: 12px 15px;
+            border-bottom: 1px dashed var(--light-blue);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            word-break: break-all;
+        }
+
+        .nav-dropdown button {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-main);
+            padding: 13px 16px;
+            text-align: left;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+        }
+
+        .nav-dropdown button:hover {
+            background: var(--light-red);
+            color: #fff;
+        }
+
+        /* MAIN & CATALOG */
         main {
             flex: 1;
             max-width: 1100px;
             width: 100%;
             margin: 0 auto;
-            padding: 50px 20px;
+            padding: 45px 20px;
         }
 
-        .hero { text-align: center; margin-bottom: 50px; }
+        .hero { text-align: center; margin-bottom: 45px; }
 
         .hero h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-size: clamp(2rem, 5vw, 3.4rem);
             font-weight: 900;
             text-transform: uppercase;
             margin-bottom: 15px;
@@ -94,7 +185,7 @@
         .hero p {
             font-family: 'Share Tech Mono', monospace;
             color: var(--text-muted);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             max-width: 650px;
             margin: 0 auto;
         }
@@ -103,7 +194,6 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 25px;
-            justify-content: center;
         }
 
         .punk-card {
@@ -133,8 +223,6 @@
             color: var(--light-blue);
         }
 
-        .punk-card:hover::before { color: var(--light-red); }
-
         .card-icon {
             font-size: 3rem;
             color: var(--light-red);
@@ -142,30 +230,20 @@
             text-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
         }
 
-        .punk-card h2 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-        }
-
-        .punk-card p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            margin-bottom: 25px;
-        }
+        .punk-card h2 { font-family: 'Orbitron', sans-serif; font-size: 1.45rem; margin-bottom: 10px; }
+        .punk-card p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 25px; }
 
         .btn-punk {
             display: inline-block;
             width: 100%;
-            padding: 14px 20px;
+            padding: 13px 20px;
             background: linear-gradient(90deg, var(--light-red), #d63031);
             color: #fff;
             font-family: 'Orbitron', sans-serif;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.95rem;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             border: none;
             cursor: pointer;
             clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
@@ -178,11 +256,23 @@
             color: #000;
             box-shadow: 0 0 15px var(--light-blue);
         }
+
+        .btn-punk.blue-btn {
+            background: linear-gradient(90deg, var(--light-blue), #0984e3);
+            color: #000;
+            margin-top: 10px;
+        }
+
+        .btn-punk.blue-btn:hover {
+            background: linear-gradient(90deg, var(--light-red), #d63031);
+            color: #fff;
+        }
+            /* MODALS */
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(5, 6, 10, 0.88);
+            background: rgba(5, 6, 10, 0.9);
             backdrop-filter: blur(6px);
             z-index: 1000;
             justify-content: center;
@@ -197,8 +287,8 @@
             background: var(--card-dark);
             border: 2px solid var(--light-red);
             width: 100%;
-            max-width: 520px;
-            padding: 30px;
+            max-width: 550px;
+            padding: 28px;
             position: relative;
             clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
             box-shadow: 0 0 40px rgba(255, 71, 87, 0.3);
@@ -221,19 +311,14 @@
             margin-bottom: 20px;
         }
 
-        .modal-header h3 {
-            font-family: 'Orbitron', sans-serif;
-            color: var(--light-blue);
-            font-size: 1.2rem;
-            letter-spacing: 1px;
-        }
+        .modal-header h3 { font-family: 'Orbitron', sans-serif; color: var(--light-blue); font-size: 1.15rem; }
 
         .close-btn {
             background: none;
             border: 1px solid var(--light-red);
             color: var(--light-red);
             font-family: 'Share Tech Mono', monospace;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             padding: 2px 10px;
             cursor: pointer;
         }
@@ -243,96 +328,67 @@
         .step-label {
             font-family: 'Share Tech Mono', monospace;
             color: var(--light-red);
-            font-size: 0.9rem;
-            margin-bottom: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
             display: block;
             text-transform: uppercase;
         }
 
-        .option-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
+        .option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
         .option-grid.three-col { grid-template-columns: repeat(3, 1fr); }
 
         .select-btn {
             background: #1a1f2e;
             border: 1px solid var(--light-blue);
             color: var(--text-main);
-            padding: 14px 10px;
+            padding: 13px 10px;
             font-family: 'Rajdhani', sans-serif;
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             cursor: pointer;
             transition: 0.2s;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
         }
 
-        .select-btn i { font-size: 1.4rem; color: var(--light-blue); }
-
+        .select-btn i { font-size: 1.35rem; color: var(--light-blue); }
         .select-btn:hover, .select-btn.selected {
             background: var(--light-red);
             border-color: var(--light-red);
             color: #fff;
-            box-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
         }
-
         .select-btn:hover i, .select-btn.selected i { color: #fff; }
-
-        .price-tag {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 0.95rem;
-            color: var(--light-blue);
-        }
-
+        .price-tag { font-family: 'Share Tech Mono', monospace; font-size: 0.9rem; color: var(--light-blue); }
         .select-btn.selected .price-tag, .select-btn:hover .price-tag { color: #fff; }
 
         .manual-box {
             background: #0d1017;
             border: 1px dashed var(--light-blue);
-            padding: 15px;
-            margin-bottom: 20px;
+            padding: 14px;
+            margin-bottom: 18px;
             display: none;
         }
-
         .manual-box.active { display: block; }
 
         .punk-input {
             width: 100%;
-            padding: 12px 15px;
+            padding: 11px 14px;
             background: #090a0f;
             border: 1px solid var(--light-blue);
             color: #fff;
             font-family: 'Share Tech Mono', monospace;
-            font-size: 1rem;
+            font-size: 0.95rem;
             margin-top: 6px;
+            margin-bottom: 14px;
             outline: none;
         }
 
-        .punk-input:focus {
-            border-color: var(--light-red);
-            box-shadow: 0 0 10px rgba(255, 71, 87, 0.4);
-        }
+        .punk-input:focus { border-color: var(--light-red); box-shadow: 0 0 10px rgba(255, 71, 87, 0.4); }
 
-        .calc-preview {
-            margin-top: 10px;
-            font-family: 'Share Tech Mono', monospace;
-            color: var(--light-blue);
-            font-size: 0.95rem;
-        }
-
-        .checkout-section {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 18px;
-            margin-top: 10px;
-        }
+        .calc-preview { font-family: 'Share Tech Mono', monospace; color: var(--light-blue); font-size: 0.95rem; }
 
         .summary-box {
             background: rgba(0, 210, 255, 0.08);
@@ -343,45 +399,100 @@
             font-size: 0.9rem;
             line-height: 1.6;
         }
-
         .summary-box span { color: var(--light-red); font-weight: bold; }
 
         .checkbox-group {
             display: flex;
             align-items: flex-start;
             gap: 10px;
-            margin: 15px 0 20px;
-            font-size: 0.95rem;
+            margin: 12px 0 18px;
+            font-size: 0.92rem;
             color: var(--text-muted);
         }
-
-        .checkbox-group input[type="checkbox"] {
-            accent-color: var(--light-red);
-            width: 18px;
-            height: 18px;
-            margin-top: 3px;
-            cursor: pointer;
-        }
-
+        .checkbox-group input[type="checkbox"] { accent-color: var(--light-red); width: 18px; height: 18px; margin-top: 2px; }
         .checkbox-group a { color: var(--light-blue); text-decoration: underline; cursor: pointer; }
 
         .btn-back {
             background: transparent;
             border: 1px solid var(--text-muted);
             color: var(--text-muted);
-            padding: 8px 14px;
+            padding: 6px 12px;
             font-family: 'Share Tech Mono', monospace;
             cursor: pointer;
-            margin-bottom: 15px;
-            font-size: 0.85rem;
+            margin-bottom: 14px;
+            font-size: 0.82rem;
         }
-
         .btn-back:hover { border-color: var(--light-blue); color: var(--light-blue); }
 
+        /* AUTH TABS & DASHBOARD SALDO / ORDER */
+        .auth-switch {
+            text-align: center;
+            margin-top: 15px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+        .auth-switch a { color: var(--light-blue); cursor: pointer; text-decoration: underline; }
+
+        .wallet-card {
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.15), rgba(0, 210, 255, 0.15));
+            border: 1px solid var(--light-blue);
+            padding: 16px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .wallet-card .bal-label { font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; color: var(--text-muted); }
+        .wallet-card .bal-amount { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; color: var(--light-blue); font-weight: 900; }
+
+        .order-item {
+            background: #0d1017;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-left: 4px solid var(--light-blue);
+            padding: 14px;
+            margin-bottom: 12px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+        }
+        .order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .badge-status {
+            padding: 3px 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .st-pending { background: rgba(255, 165, 2, 0.2); color: var(--warning-yellow); border: 1px solid var(--warning-yellow); }
+        .st-progress { background: rgba(0, 210, 255, 0.2); color: var(--light-blue); border: 1px solid var(--light-blue); }
+        .st-success { background: rgba(46, 213, 115, 0.2); color: var(--success-green); border: 1px solid var(--success-green); }
+        .st-failed { background: rgba(255, 71, 87, 0.2); color: var(--light-red); border: 1px solid var(--light-red); }
+
+        .order-actions {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(255,255,255,0.15);
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .mini-btn {
+            background: #1a1f2e;
+            border: 1px solid var(--light-blue);
+            color: var(--light-blue);
+            padding: 5px 10px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+        .mini-btn:hover { background: var(--light-blue); color: #000; }
+        .mini-btn.red { border-color: var(--light-red); color: var(--light-red); }
+        .mini-btn.red:hover { background: var(--light-red); color: #fff; }
+
+        /* FLOATING WA & FOOTER */
         .wa-float {
             position: fixed;
-            bottom: 25px;
-            right: 25px;
+            bottom: 22px;
+            right: 22px;
             background: #090a0f;
             border: 2px solid var(--light-blue);
             color: var(--light-blue);
@@ -398,71 +509,64 @@
             box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
             transition: 0.3s;
         }
-
         .wa-float i { font-size: 1.5rem; color: #25D366; }
-
-        .wa-float:hover {
-            border-color: var(--light-red);
-            color: #fff;
-            background: var(--light-red);
-            box-shadow: 0 0 25px rgba(255, 71, 87, 0.6);
-        }
+        .wa-float:hover { border-color: var(--light-red); color: #fff; background: var(--light-red); }
 
         footer {
             background: #06070a;
             border-top: 2px solid var(--light-red);
-            padding: 30px 5%;
+            padding: 28px 5%;
             text-align: center;
-            margin-top: 60px;
+            margin-top: 50px;
         }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 25px;
-            margin-bottom: 15px;
-        }
-
-        .footer-links a {
-            color: var(--light-blue);
-            text-decoration: none;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .footer-links a:hover { color: var(--light-red); text-shadow: 0 0 8px var(--light-red); }
-
-        .copyright {
-            font-family: 'Share Tech Mono', monospace;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 25px; margin-bottom: 14px; }
+        .footer-links a { color: var(--light-blue); text-decoration: none; font-family: 'Share Tech Mono', monospace; font-size: 0.92rem; text-transform: uppercase; cursor: pointer; }
+        .footer-links a:hover { color: var(--light-red); }
+        .copyright { font-family: 'Share Tech Mono', monospace; color: var(--text-muted); font-size: 0.82rem; }
         .legal-content { font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); }
-
-        .legal-content h4 {
-            color: var(--light-red);
-            font-family: 'Orbitron', sans-serif;
-            margin: 12px 0 5px;
-            font-size: 1rem;
-        }
+        .legal-content h4 { color: var(--light-red); font-family: 'Orbitron', sans-serif; margin: 12px 0 5px; font-size: 1rem; }
     </style>
 </head>
-<body>
+    <body>
 
     <header>
         <div class="brand">FLOHAN <span style="color: var(--light-red);">INC</span></div>
-        <div class="status-badge">● SYSTEM ONLINE // 24/7</div>
+        <div class="header-right">
+            <!-- Tampil otomatis saat user sudah login -->
+            <div class="user-wallet-pill" id="headerWalletPill" onclick="openDashboardModal()">
+                <i class="fa-solid fa-wallet"></i> <span id="headerBalance">Rp 0</span>
+            </div>
+
+            <!-- BUTTON STRIP 3 (HAMBURGER MENU) -->
+            <button class="hamburger-btn" onclick="toggleNavMenu()" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- DROPDOWN MENU STRIP 3 -->
+            <div class="nav-dropdown" id="navDropdown">
+                <!-- Menu Sebelum Login -->
+                <div id="guestMenu">
+                    <div class="nav-user-info">// GUEST MODE<br>Login untuk pantau status order & saldo refund.</div>
+                    <button onclick="openAuthModal('login')"><i class="fa-solid fa-right-to-bracket"></i> LOGIN</button>
+                    <button onclick="openAuthModal('signup')"><i class="fa-solid fa-user-plus"></i> SIGN UP</button>
+                </div>
+
+                <!-- Menu Setelah Login -->
+                <div id="loggedMenu" style="display: none;">
+                    <div class="nav-user-info" id="navUserEmail">user@email.com</div>
+                    <button onclick="openDashboardModal()"><i class="fa-solid fa-list-check"></i> STATUS ORDER & SALDO</button>
+                    <button onclick="logoutUser()"><i class="fa-solid fa-power-off"></i> LOGOUT</button>
+                </div>
+            </div>
+        </div>
     </header>
 
     <main>
         <section class="hero">
             <h1>BOOST YOUR <span class="red">SOCIAL</span> <span class="blue">POWER</span></h1>
-            <p>// Solusi instan optimasi kredibilitas akun & interaksi media sosial. Cepat, aman tanpa password, diproses langsung ke target link Anda.</p>
+            <p>// Solusi instan optimasi kredibilitas akun & interaksi media sosial. Pantau status pesanan real-time & jaminan refund otomatis ke saldo akun.</p>
         </section>
 
         <section class="catalog-grid">
@@ -475,32 +579,21 @@
         </section>
     </main>
 
+    <!-- MODAL 1: ORDER SMM -->
     <div class="modal-overlay" id="orderModal">
         <div class="modal-box">
             <div class="modal-header">
                 <h3 id="modalTitle">// PILIH PLATFORM</h3>
-                <button class="close-btn" onclick="closeOrderModal()">[X]</button>
+                <button class="close-btn" onclick="closeModal('orderModal')">[X]</button>
             </div>
 
             <div id="step1">
                 <span class="step-label">STEP 01 // TARGET PLATFORM:</span>
                 <div class="option-grid">
-                    <button class="select-btn" onclick="selectPlatform('Instagram')">
-                        <i class="fa-brands fa-instagram"></i>
-                        <span>Instagram</span>
-                    </button>
-                    <button class="select-btn" onclick="selectPlatform('Facebook')">
-                        <i class="fa-brands fa-facebook"></i>
-                        <span>Facebook</span>
-                    </button>
-                    <button class="select-btn" onclick="selectPlatform('TikTok')">
-                        <i class="fa-brands fa-tiktok"></i>
-                        <span>TikTok</span>
-                    </button>
-                    <button class="select-btn" onclick="selectPlatform('Shopee')">
-                        <i class="fa-solid fa-bag-shopping"></i>
-                        <span>Shopee</span>
-                    </button>
+                    <button class="select-btn" onclick="selectPlatform('Instagram')"><i class="fa-brands fa-instagram"></i><span>Instagram</span></button>
+                    <button class="select-btn" onclick="selectPlatform('Facebook')"><i class="fa-brands fa-facebook"></i><span>Facebook</span></button>
+                    <button class="select-btn" onclick="selectPlatform('TikTok')"><i class="fa-brands fa-tiktok"></i><span>TikTok</span></button>
+                    <button class="select-btn" onclick="selectPlatform('Shopee')"><i class="fa-solid fa-bag-shopping"></i><span>Shopee</span></button>
                 </div>
             </div>
 
@@ -508,18 +601,9 @@
                 <button class="btn-back" onclick="goToStep(1)">&lt; KEMBALI KE PLATFORM</button>
                 <span class="step-label">STEP 02 // PILIH JENIS LAYANAN (<span id="lblPlatform"></span>):</span>
                 <div class="option-grid three-col">
-                    <button class="select-btn" onclick="selectService('Follower')">
-                        <i class="fa-solid fa-user-plus"></i>
-                        <span>Follower</span>
-                    </button>
-                    <button class="select-btn" onclick="selectService('Like')">
-                        <i class="fa-solid fa-heart"></i>
-                        <span>Like</span>
-                    </button>
-                    <button class="select-btn" onclick="selectService('Views')">
-                        <i class="fa-solid fa-eye"></i>
-                        <span>Views</span>
-                    </button>
+                    <button class="select-btn" onclick="selectService('Follower')"><i class="fa-solid fa-user-plus"></i><span>Follower</span></button>
+                    <button class="select-btn" onclick="selectService('Like')"><i class="fa-solid fa-heart"></i><span>Like</span></button>
+                    <button class="select-btn" onclick="selectService('Views')"><i class="fa-solid fa-eye"></i><span>Views</span></button>
                 </div>
             </div>
 
@@ -527,72 +611,123 @@
                 <button class="btn-back" onclick="goToStep(2)">&lt; KEMBALI KE LAYANAN</button>
                 <span class="step-label">STEP 03 // PILIH JUMLAH & HARGA:</span>
                 <div class="option-grid">
-                    <button class="select-btn price-opt" onclick="selectPackage(100, 10000, this)">
-                        <span>100 <small class="srv-name"></small></span>
-                        <span class="price-tag">Rp. 10k</span>
-                    </button>
-                    <button class="select-btn price-opt" onclick="selectPackage(500, 50000, this)">
-                        <span>500 <small class="srv-name"></small></span>
-                        <span class="price-tag">Rp. 50k</span>
-                    </button>
-                    <button class="select-btn price-opt" onclick="selectPackage(1000, 100000, this)">
-                        <span>1000 <small class="srv-name"></small></span>
-                        <span class="price-tag">Rp. 100k</span>
-                    </button>
-                    <button class="select-btn price-opt" onclick="enableManualInput(this)">
-                        <span>Masukan Manual</span>
-                        <span class="price-tag">Kelipatan Rp 100/pcs</span>
-                    </button>
+                    <button class="select-btn price-opt" onclick="selectPackage(100, 10000, this)"><span>100 <small class="srv-name"></small></span><span class="price-tag">Rp. 10k</span></button>
+                    <button class="select-btn price-opt" onclick="selectPackage(500, 50000, this)"><span>500 <small class="srv-name"></small></span><span class="price-tag">Rp. 50k</span></button>
+                    <button class="select-btn price-opt" onclick="selectPackage(1000, 100000, this)"><span>1000 <small class="srv-name"></small></span><span class="price-tag">Rp. 100k</span></button>
+                    <button class="select-btn price-opt" onclick="enableManualInput(this)"><span>Masukan Manual</span><span class="price-tag">Kelipatan Rp 100/pcs</span></button>
                 </div>
 
                 <div class="manual-box" id="manualBox">
-                    <label style="font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; color: var(--light-blue);">
-                        MASUKAN JUMLAH TARGET (Min. 100, Kelipatan 100):
-                    </label>
+                    <label style="font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; color: var(--light-blue);">MASUKAN JUMLAH TARGET (Min. 100, Kelipatan 100):</label>
                     <input type="number" id="manualQty" class="punk-input" placeholder="Contoh: 200, 300, 1500..." min="100" step="100" oninput="calculateManual()">
                     <div class="calc-preview" id="manualCalcText">Total Harga: Rp 0</div>
                 </div>
             </div>
 
-            <div id="step4" class="checkout-section" style="display: none;">
+            <div id="step4" style="display: none; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
                 <div class="summary-box">
                     TARGET: <span id="sumPlatform">-</span> | <span id="sumService">-</span><br>
                     JUMLAH: <span id="sumQty">0</span><br>
-                    TOTAL BAYAR: <span id="sumPrice" style="font-size: 1.1rem; color: var(--light-blue);">Rp 0</span>
+                    TOTAL BAYAR: <span id="sumPrice" style="font-size: 1.1rem; color: var(--light-blue);">Rp 0</span><br>
+                    SALDO AKUN ANDA: <span id="sumUserBalance" style="color: var(--success-green);">Rp 0</span>
                 </div>
 
-                <label style="font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; color: var(--text-main);">
-                    MASUKAN LINK PROFIL / POSTINGAN MEDIA SOSIAL:
-                </label>
-                <input type="url" id="targetLink" class="punk-input" placeholder="https://instagram.com/username atau link video..." required>
+                <label style="font-family: 'Share Tech Mono', monospace; font-size: 0.85rem;">MASUKAN LINK PROFIL / POSTINGAN MEDIA SOSIAL:</label>
+                <input type="url" id="targetLink" class="punk-input" placeholder="https://instagram.com/username..." required>
 
                 <div class="checkbox-group">
                     <input type="checkbox" id="agreeTos">
-                    <label for="agreeTos">
-                        Saya menyetujui <a onclick="openLegalModal('terms')">Syarat & Ketentuan</a> dan memastikan akun tidak di-private selama proses pengerjaan.
-                    </label>
+                    <label for="agreeTos">Saya menyetujui <a onclick="openLegalModal('terms')">Syarat & Ketentuan</a> dan akun tidak di-private.</label>
                 </div>
 
-                <button class="btn-punk" id="payBtn" onclick="prosesPembayaran()">
-                    <i class="fa-solid fa-lock"></i> BAYAR SEKARANG
+                <!-- TOMBOL BAYAR VIA PAYMENT GATEWAY -->
+                <button class="btn-punk" id="payBtn" onclick="prosesPembayaran('gateway')">
+                    <i class="fa-solid fa-lock"></i> BAYAR VIA PAYMENT GATEWAY
+                </button>
+
+                <!-- TOMBOL BAYAR PAKAI SALDO REFUND (MUNCUL JIKA SALDO CUKUP) -->
+                <button class="btn-punk blue-btn" id="payBalanceBtn" style="display: none;" onclick="prosesPembayaran('balance')">
+                    <i class="fa-solid fa-wallet"></i> BAYAR PAKAI SALDO AKUN
                 </button>
             </div>
         </div>
     </div>
 
+    <!-- MODAL 2: LOGIN & SIGN UP -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-box" style="max-width: 420px;">
+            <div class="modal-header">
+                <h3 id="authTitle">// LOGIN AKUN</h3>
+                <button class="close-btn" onclick="closeModal('authModal')">[X]</button>
+            </div>
+
+            <!-- FORM LOGIN -->
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <span class="step-label">EMAIL TERDAFTAR:</span>
+                <input type="email" id="loginEmail" class="punk-input" placeholder="nama@email.com" required>
+                
+                <span class="step-label">PASSWORD:</span>
+                <input type="password" id="loginPass" class="punk-input" placeholder="********" required>
+
+                <button type="submit" class="btn-punk">MASUK KE SISTEM</button>
+                <div class="auth-switch">Belum punya akun? <a onclick="switchAuthMode('signup')">Sign Up sekarang</a></div>
+            </form>
+
+            <!-- FORM SIGN UP (WAJIB EMAIL & PASSWORD) -->
+            <form id="signupForm" style="display: none;" onsubmit="handleSignup(event)">
+                <span class="step-label">EMAIL AKTIF:</span>
+                <input type="email" id="regEmail" class="punk-input" placeholder="nama@email.com" required>
+                
+                <span class="step-label">BUAT PASSWORD:</span>
+                <input type="password" id="regPass" class="punk-input" placeholder="Minimal 6 karakter" minlength="6" required>
+
+                <span class="step-label">ULANGI PASSWORD:</span>
+                <input type="password" id="regPassConfirm" class="punk-input" placeholder="Ketik ulang password" minlength="6" required>
+
+                <button type="submit" class="btn-punk">DAFTAR AKUN BARU</button>
+                <div class="auth-switch">Sudah punya akun? <a onclick="switchAuthMode('login')">Login di sini</a></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: DASHBOARD AKUN (SALDO & STATUS ORDER) -->
+    <div class="modal-overlay" id="dashboardModal">
+        <div class="modal-box" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>// DASHBOARD & RIWAYAT ORDER</h3>
+                <button class="close-btn" onclick="closeModal('dashboardModal')">[X]</button>
+            </div>
+
+            <div class="wallet-card">
+                <div>
+                    <div class="bal-label">SALDO REFUND TERSEDIA</div>
+                    <div class="bal-amount" id="dashBalance">Rp 0</div>
+                </div>
+                <button class="btn-punk" style="width: auto; padding: 10px 16px; font-size: 0.8rem;" onclick="closeModal('dashboardModal'); openOrderModal();">
+                    + ORDER BARU
+                </button>
+            </div>
+
+            <span class="step-label">RIWAYAT PESANAN ANDA:</span>
+            <div id="orderHistoryList">
+                <!-- Daftar order akan dirender otomatis di sini -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: LEGAL -->
     <div class="modal-overlay" id="legalModal">
         <div class="modal-box">
             <div class="modal-header">
                 <h3 id="legalTitle">// LEGAL DOCS</h3>
-                <button class="close-btn" onclick="closeLegalModal()">[X]</button>
+                <button class="close-btn" onclick="closeModal('legalModal')">[X]</button>
             </div>
             <div class="legal-content" id="legalBody"></div>
         </div>
     </div>
 
-    <a href="https://wa.me/628212634682?text=Halo%20Admin%20Flohan%20Inc,%20saya%20butuh%20bantuan%20terkait%20layanan%20SMM." target="_blank" class="wa-float">
-        <i class="fa-brands fa-whatsapp"></i>
-        <span>SUPPORT // HELP</span>
+    <a href="https://wa.me/628212634682?text=Halo%20Admin%20Flohan%20Inc,%20saya%20butuh%20bantuan%20terkait%20order." target="_blank" class="wa-float">
+        <i class="fa-brands fa-whatsapp"></i><span>SUPPORT // HELP</span>
     </a>
 
     <footer>
@@ -601,43 +736,150 @@
             <a onclick="openLegalModal('refund')">Refund Policy</a>
             <a onclick="openLegalModal('privacy')">Privacy Policy</a>
         </div>
-        <div class="copyright">
-            &copy; 2026 FLOHAN INC. ALL RIGHTS RESERVED // UNDERGROUND DIGITAL NETWORK
-        </div>
+        <div class="copyright">&copy; 2026 FLOHAN INC. ALL RIGHTS RESERVED // UNDERGROUND DIGITAL NETWORK</div>
     </footer>
-    <script>
-        let orderData = {
-            platform: '',
-            service: '',
-            qty: 0,
-            price: 0
-        };
+        <script>
+        // ================= DATABASE LOKAL (LOCALSTORAGE) =================
+        // Menyimpan akun users & daftar order agar saldo dan status tetap tersimpan saat refresh
+        let usersDB = JSON.parse(localStorage.getItem('flohan_users')) || [];
+        let ordersDB = JSON.parse(localStorage.getItem('flohan_orders')) || [];
+        let currentUserEmail = localStorage.getItem('flohan_session') || null;
 
+        let orderData = { platform: '', service: '', qty: 0, price: 0 };
         const UNIT_PRICE = 100;
 
-        function openOrderModal() {
-            document.getElementById('orderModal').classList.add('active');
-            goToStep(1);
+        // Inisialisasi tampilan saat halaman dibuka
+        window.addEventListener('DOMContentLoaded', () => {
+            updateAuthUI();
+        });
+
+        // Tutup dropdown jika klik di luar menu strip 3
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('navDropdown');
+            const btn = document.querySelector('.hamburger-btn');
+            if (!dropdown.contains(e.target) && !btn.contains(e.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        function toggleNavMenu() {
+            document.getElementById('navDropdown').classList.toggle('show');
         }
 
-        function closeOrderModal() {
-            document.getElementById('orderModal').classList.remove('active');
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // ================= SISTEM LOGIN & SIGN UP =================
+        function openAuthModal(mode) {
+            document.getElementById('navDropdown').classList.remove('show');
+            switchAuthMode(mode);
+            document.getElementById('authModal').classList.add('active');
+        }
+
+        function switchAuthMode(mode) {
+            document.getElementById('loginForm').style.display = mode === 'login' ? 'block' : 'none';
+            document.getElementById('signupForm').style.display = mode === 'signup' ? 'block' : 'none';
+            document.getElementById('authTitle').innerText = mode === 'login' ? '// LOGIN AKUN' : '// SIGN UP AKUN BARU';
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const pass = document.getElementById('regPass').value;
+            const passConfirm = document.getElementById('regPassConfirm').value;
+
+            if (pass !== passConfirm) {
+                alert('Konfirmasi password tidak cocok!');
+                return;
+            }
+
+            if (usersDB.some(u => u.email === email)) {
+                alert('Email ini sudah terdaftar! Silakan Login.');
+                switchAuthMode('login');
+                return;
+            }
+
+            const newUser = { email: email, password: pass, balance: 0 };
+            usersDB.push(newUser);
+            localStorage.setItem('flohan_users', JSON.stringify(usersDB));
+
+            currentUserEmail = email;
+            localStorage.setItem('flohan_session', email);
+
+            alert('Pendaftaran berhasil! Anda otomatis login.');
+            closeModal('authModal');
+            updateAuthUI();
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const pass = document.getElementById('loginPass').value;
+
+            const user = usersDB.find(u => u.email === email && u.password === pass);
+            if (!user) {
+                alert('Email atau Password salah!');
+                return;
+            }
+
+            currentUserEmail = email;
+            localStorage.setItem('flohan_session', email);
+            closeModal('authModal');
+            updateAuthUI();
+        }
+
+        function logoutUser() {
+            currentUserEmail = null;
+            localStorage.removeItem('flohan_session');
+            document.getElementById('navDropdown').classList.remove('show');
+            updateAuthUI();
+            alert('Anda telah keluar dari akun.');
+        }
+
+        function getCurrentUser() {
+            if (!currentUserEmail) return null;
+            return usersDB.find(u => u.email === currentUserEmail) || null;
+        }
+
+        function updateAuthUI() {
+            const user = getCurrentUser();
+            const guestMenu = document.getElementById('guestMenu');
+            const loggedMenu = document.getElementById('loggedMenu');
+            const walletPill = document.getElementById('headerWalletPill');
+
+            if (user) {
+                guestMenu.style.display = 'none';
+                loggedMenu.style.display = 'block';
+                walletPill.style.display = 'block';
+                document.getElementById('navUserEmail').innerText = `// ${user.email}`;
+                document.getElementById('headerBalance').innerText = `Rp ${user.balance.toLocaleString('id-ID')}`;
+            } else {
+                guestMenu.style.display = 'block';
+                loggedMenu.style.display = 'none';
+                walletPill.style.display = 'none';
+            }
+        }
+
+        // ================= KATALOG & ORDER FLOW =================
+        function openOrderModal() {
+            // Wajib login sebelum order agar riwayat & refund saldo tercatat ke akun
+            if (!getCurrentUser()) {
+                alert('Silakan Login atau Sign Up terlebih dahulu melalui menu strip 3 di pojok kanan atas agar status pesanan & saldo refund tercatat di akun Anda.');
+                openAuthModal('login');
+                return;
+            }
+            document.getElementById('orderModal').classList.add('active');
+            goToStep(1);
         }
 
         function goToStep(step) {
             document.getElementById('step1').style.display = step === 1 ? 'block' : 'none';
             document.getElementById('step2').style.display = step === 2 ? 'block' : 'none';
             document.getElementById('step3').style.display = step === 3 ? 'block' : 'none';
-            
-            if (step < 3) {
-                document.getElementById('step4').style.display = 'none';
-            }
+            if (step < 3) document.getElementById('step4').style.display = 'none';
 
-            const titles = {
-                1: '// PILIH PLATFORM',
-                2: '// PILIH LAYANAN',
-                3: '// PILIH PAKET & LINK'
-            };
+            const titles = { 1: '// PILIH PLATFORM', 2: '// PILIH LAYANAN', 3: '// PILIH PAKET & LINK' };
             document.getElementById('modalTitle').innerText = titles[step];
         }
 
@@ -650,11 +892,9 @@
         function selectService(serviceName) {
             orderData.service = serviceName;
             document.querySelectorAll('.srv-name').forEach(el => el.innerText = serviceName);
-            
             document.querySelectorAll('.price-opt').forEach(btn => btn.classList.remove('selected'));
             document.getElementById('manualBox').classList.remove('active');
             document.getElementById('step4').style.display = 'none';
-            
             goToStep(3);
         }
 
@@ -662,7 +902,6 @@
             document.querySelectorAll('.price-opt').forEach(btn => btn.classList.remove('selected'));
             btnElement.classList.add('selected');
             document.getElementById('manualBox').classList.remove('active');
-
             orderData.qty = qty;
             orderData.price = price;
             updateCheckoutSummary();
@@ -682,115 +921,222 @@
             const rawVal = parseInt(document.getElementById('manualQty').value);
             const calcText = document.getElementById('manualCalcText');
 
-            if (isNaN(rawVal) || rawVal < 100) {
-                calcText.innerText = 'Minimal order 100 (berlaku kelipatan 100)';
+            if (isNaN(rawVal) || rawVal < 100 || rawVal % 100 !== 0) {
+                calcText.innerText = 'Minimal order 100 & wajib kelipatan 100 (Contoh: 200, 300)';
                 document.getElementById('step4').style.display = 'none';
                 return;
             }
 
-            if (rawVal % 100 !== 0) {
-                calcText.innerText = 'Harap masukan angka kelipatan 100 (Contoh: 200, 300, 500)';
-                document.getElementById('step4').style.display = 'none';
-                return;
-            }
-
-            const totalHarga = rawVal * UNIT_PRICE;
             orderData.qty = rawVal;
-            orderData.price = totalHarga;
-
-            calcText.innerText = `Total Harga: Rp ${totalHarga.toLocaleString('id-ID')}`;
+            orderData.price = rawVal * UNIT_PRICE;
+            calcText.innerText = `Total Harga: Rp ${orderData.price.toLocaleString('id-ID')}`;
             updateCheckoutSummary();
         }
 
         function updateCheckoutSummary() {
+            const user = getCurrentUser();
             document.getElementById('sumPlatform').innerText = orderData.platform;
             document.getElementById('sumService').innerText = orderData.service;
             document.getElementById('sumQty').innerText = `${orderData.qty.toLocaleString('id-ID')} ${orderData.service}`;
             document.getElementById('sumPrice').innerText = `Rp ${orderData.price.toLocaleString('id-ID')}`;
+            document.getElementById('sumUserBalance').innerText = `Rp ${user.balance.toLocaleString('id-ID')}`;
+
+            // Tampilkan tombol bayar pakai saldo jika saldo user >= total harga
+            const payBalanceBtn = document.getElementById('payBalanceBtn');
+            if (user.balance >= orderData.price) {
+                payBalanceBtn.style.display = 'block';
+            } else {
+                payBalanceBtn.style.display = 'none';
+            }
+
             document.getElementById('step4').style.display = 'block';
         }
 
-        async function prosesPembayaran() {
+        // ================= PROSES BAYAR (GATEWAY ATAU SALDO REFUND) =================
+        async function prosesPembayaran(method) {
+            const user = getCurrentUser();
             const link = document.getElementById('targetLink').value.trim();
             const isAgreed = document.getElementById('agreeTos').checked;
-            const payBtn = document.getElementById('payBtn');
 
-            if (!link) {
-                alert('Harap masukan link profil atau postingan media sosial Anda!');
-                return;
+            if (!link) { alert('Harap masukan link profil atau postingan!'); return; }
+            if (!isAgreed) { alert('Centang persetujuan Syarat & Ketentuan terlebih dahulu.'); return; }
+
+            const orderId = 'FLH-' + Math.floor(100000 + Math.random() * 900000);
+            let initialStatus = 'pending';
+
+            if (method === 'balance') {
+                if (user.balance < orderData.price) {
+                    alert('Saldo akun tidak mencukupi!');
+                    return;
+                }
+                // Potong saldo akun
+                user.balance -= orderData.price;
+                localStorage.setItem('flohan_users', JSON.stringify(usersDB));
+                updateAuthUI();
+                initialStatus = 'on_progress'; // Langsung diproses karena dibayar lunas dengan saldo
             }
 
-            if (!isAgreed) {
-                alert('Anda harus mencentang persetujuan Syarat & Ketentuan terlebih dahulu.');
-                return;
-            }
+            // Simpan riwayat pesanan ke akun pembeli
+            const newOrder = {
+                id: orderId,
+                userEmail: user.email,
+                platform: orderData.platform,
+                service: orderData.service,
+                qty: orderData.qty,
+                price: orderData.price,
+                link: link,
+                method: method === 'balance' ? 'Saldo Akun' : 'Payment Gateway',
+                status: initialStatus, // pending | on_progress | success | failed
+                refunded: false,
+                date: new Date().toLocaleString('id-ID')
+            };
 
-            payBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> MEMPROSES GATEWAY...';
-            payBtn.disabled = true;
+            ordersDB.unshift(newOrder);
+            localStorage.setItem('flohan_orders', JSON.stringify(ordersDB));
 
+            // Kirim notifikasi ke email spirexdotcom@gmail.com
             try {
                 await fetch("https://formsubmit.co/ajax/spirexdotcom@gmail.com", {
                     method: "POST",
-                    headers: { 
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                     body: JSON.stringify({
-                        _subject: `ORDER BARU FLOHAN INC - ${orderData.platform} (${orderData.service})`,
+                        _subject: `ORDER [${orderId}] - ${orderData.platform} (${orderData.service})`,
+                        Order_ID: orderId,
+                        Email_Pembeli: user.email,
+                        Metode_Bayar: newOrder.method,
                         Platform: orderData.platform,
                         Layanan: orderData.service,
                         Jumlah: orderData.qty,
-                        Total_Nominal: `Rp ${orderData.price.toLocaleString('id-ID')}`,
-                        Link_Profil_Target: link,
-                        Status: "Menunggu Konfirmasi Pembayaran Gateway"
+                        Nominal: `Rp ${orderData.price.toLocaleString('id-ID')}`,
+                        Link_Profil_Target: link
                     })
                 });
-            } catch (err) {
-                console.log("Notifikasi email berjalan di background");
+            } catch (err) { console.log("Email queue"); }
+
+            closeModal('orderModal');
+
+            if (method === 'balance') {
+                alert(`Pembayaran menggunakan Saldo berhasil!\nOrder ID: ${orderId}\nStatus: ON PROGRESS.`);
+                openDashboardModal();
+            } else {
+                alert(`Order ${orderId} dibuat! Mengarahkan ke Payment Gateway sebesar Rp ${orderData.price.toLocaleString('id-ID')}...`);
+                // Ganti URL Payment Gateway Anda di bawah ini:
+                const paymentGatewayBaseURL = "https://link-payment-gateway-anda.com/pay";
+                const checkoutURL = `${paymentGatewayBaseURL}?order_id=${orderId}&amount=${orderData.price}`;
+                // window.location.href = checkoutURL;
+                openDashboardModal();
             }
-
-            // Ganti URL di bawah ini dengan link payment gateway Anda
-            const paymentGatewayBaseURL = "https://link-payment-gateway-anda.com/pay"; 
-            const checkoutURL = `${paymentGatewayBaseURL}?amount=${orderData.price}&item=${encodeURIComponent(orderData.platform + ' ' + orderData.service + ' ' + orderData.qty)}&target=${encodeURIComponent(link)}`;
-
-            alert(`Data pesanan terkirim!\nNominal Tagihan: Rp ${orderData.price.toLocaleString('id-ID')}\nAnda akan diarahkan ke halaman pembayaran.`);
-            
-            // Hapus komentar di bawah ini jika URL payment gateway sudah diisi
-            // window.location.href = checkoutURL;
-
-            payBtn.innerHTML = '<i class="fa-solid fa-lock"></i> BAYAR SEKARANG';
-            payBtn.disabled = false;
         }
 
+        // ================= DASHBOARD STATUS ORDER & AUTO REFUND JIKA GAGAL =================
+        function openDashboardModal() {
+            document.getElementById('navDropdown').classList.remove('show');
+            const user = getCurrentUser();
+            if (!user) { openAuthModal('login'); return; }
+
+            document.getElementById('dashBalance').innerText = `Rp ${user.balance.toLocaleString('id-ID')}`;
+            renderOrderHistory();
+            document.getElementById('dashboardModal').classList.add('active');
+        }
+
+        function renderOrderHistory() {
+            const user = getCurrentUser();
+            const container = document.getElementById('orderHistoryList');
+            const myOrders = ordersDB.filter(o => o.userEmail === user.email);
+
+            if (myOrders.length === 0) {
+                container.innerHTML = `<p style="font-family:'Share Tech Mono',monospace; color:var(--text-muted); padding:15px 0;">Belum ada riwayat pesanan.</p>`;
+                return;
+            }
+
+            container.innerHTML = myOrders.map(o => {
+                let badgeClass = 'st-pending';
+                let badgeText = 'PENDING';
+                if (o.status === 'on_progress') { badgeClass = 'st-progress'; badgeText = 'ON PROGRESS'; }
+                if (o.status === 'success') { badgeClass = 'st-success'; badgeText = 'SELESAI'; }
+                if (o.status === 'failed') { badgeClass = 'st-failed'; badgeText = 'GAGAL (REFUNDED KE SALDO)'; }
+
+                return `
+                    <div class="order-item">
+                        <div class="order-top">
+                            <strong style="color:var(--light-blue);">${o.id} // ${o.platform}</strong>
+                            <span class="badge-status ${badgeClass}">${badgeText}</span>
+                        </div>
+                        <div>Layanan: <b>${o.qty} ${o.service}</b> | Total: <b>Rp ${o.price.toLocaleString('id-ID')}</b></div>
+                        <div style="color:var(--text-muted); word-break:break-all; margin-top:4px;">Target: ${o.link}</div>
+                        <div style="font-size:0.75rem; color:#666; margin-top:4px;">${o.date} (${o.method})</div>
+
+                        <!-- Tombol Update Status / Simulasi Refund -->
+                        <div class="order-actions">
+                            ${o.status !== 'failed' && o.status !== 'success' ? `
+                                <button class="mini-btn" onclick="changeOrderStatus('${o.id}', 'on_progress')">Set: On Progress</button>
+                                <button class="mini-btn" onclick="changeOrderStatus('${o.id}', 'success')">Set: Selesai</button>
+                                <button class="mini-btn red" onclick="changeOrderStatus('${o.id}', 'failed')">Set: Gagal (Refund Saldo)</button>
+                            ` : ''}
+                            ${o.status === 'failed' ? `
+                                <button class="mini-btn" onclick="reorderFromFailed('${o.id}')"><i class="fa-solid fa-rotate-right"></i> Order Ulang Pakai Saldo</button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Ubah status order & otomatis kembalikan dana ke saldo akun jika GAGAL
+        function changeOrderStatus(orderId, newStatus) {
+            const order = ordersDB.find(o => o.id === orderId);
+            if (!order) return;
+
+            order.status = newStatus;
+
+            // Jika GAGAL dan belum pernah di-refund, tambahkan nominal ke saldo akun
+            if (newStatus === 'failed' && !order.refunded) {
+                const user = usersDB.find(u => u.email === order.userEmail);
+                if (user) {
+                    user.balance += order.price;
+                    order.refunded = true;
+                    localStorage.setItem('flohan_users', JSON.stringify(usersDB));
+                    updateAuthUI();
+                    document.getElementById('dashBalance').innerText = `Rp ${user.balance.toLocaleString('id-ID')}`;
+                    alert(`Status order ${orderId} GAGAL. Dana Rp ${order.price.toLocaleString('id-ID')} otomatis di-refund ke saldo akun!`);
+                }
+            }
+
+            localStorage.setItem('flohan_orders', JSON.stringify(ordersDB));
+            renderOrderHistory();
+        }
+
+        // Langsung isi form order ulang dari pesanan yang gagal
+        function reorderFromFailed(orderId) {
+            const oldOrder = ordersDB.find(o => o.id === orderId);
+            if (!oldOrder) return;
+
+            closeModal('dashboardModal');
+            openOrderModal();
+            
+            orderData.platform = oldOrder.platform;
+            orderData.service = oldOrder.service;
+            orderData.qty = oldOrder.qty;
+            orderData.price = oldOrder.price;
+
+            goToStep(3);
+            document.getElementById('targetLink').value = oldOrder.link;
+            updateCheckoutSummary();
+        }
+
+        // ================= LEGAL MODALS =================
         const legalTexts = {
             terms: {
                 title: '// TERMS AND CONDITION',
-                content: `
-                    <h4>1. Ketentuan Umum</h4>
-                    <p>Dengan melakukan pemesanan di FLOHAN INC, Anda dianggap telah membaca dan menyetujui seluruh aturan layanan kami.</p>
-                    <h4>2. Syarat Akun Target</h4>
-                    <p>Akun media sosial wajib bersifat PUBLIK (tidak di-private) selama proses pengerjaan berlangsung. Perubahan username saat proses berjalan dapat menyebabkan pesanan gagal tanpa pengembalian dana.</p>
-                    <h4>3. Waktu Pengerjaan</h4>
-                    <p>Pesanan diproses secara manual & bertahap maksimal 1x24 jam setelah pembayaran terverifikasi.</p>
-                `
+                content: `<h4>1. Ketentuan Umum</h4><p>Pelanggan wajib terdaftar/login agar riwayat transaksi dan jaminan refund saldo dapat diproses.</p><h4>2. Akun Target</h4><p>Pastikan akun tidak di-private selama status pesanan Pending atau On Progress.</p>`
             },
             refund: {
                 title: '// REFUND POLICY',
-                content: `
-                    <h4>1. Kebijakan Pengembalian Dana</h4>
-                    <p>Dana yang sudah dibayarkan tidak dapat dikembalikan (Non-Refundable) apabila kesalahan berasal dari pembeli (seperti salah input link profil atau akun di-private).</p>
-                    <h4>2. Kegagalan Sistem</h4>
-                    <p>Refund 100% hanya berlaku apabila pihak FLOHAN INC tidak dapat memproses pesanan melebihi batas waktu 3x24 jam.</p>
-                `
+                content: `<h4>1. Pengembalian ke Saldo Website</h4><p>Apabila pesanan berstatus GAGAL diproses oleh sistem, dana akan otomatis dikembalikan 100% ke Saldo Akun FLOHAN INC Anda dan dapat langsung digunakan untuk melakukan order ulang.</p>`
             },
             privacy: {
                 title: '// PRIVACY POLICY',
-                content: `
-                    <h4>1. Keamanan Data</h4>
-                    <p>FLOHAN INC tidak pernah meminta password atau akses login akun media sosial Anda. Kami hanya membutuhkan link profil/postingan publik.</p>
-                    <h4>2. Kerahasiaan Klien</h4>
-                    <p>Seluruh riwayat pemesanan dan link profil pembeli dijaga kerahasiaannya dan tidak dibagikan kepada pihak ketiga mana pun.</p>
-                `
+                content: `<h4>1. Keamanan Akun</h4><p>Email dan password akun FLOHAN INC digunakan untuk mengelola saldo dan riwayat pesanan Anda. Kami tidak pernah meminta password akun media sosial target.</p>`
             }
         };
 
@@ -799,10 +1145,7 @@
             document.getElementById('legalBody').innerHTML = legalTexts[type].content;
             document.getElementById('legalModal').classList.add('active');
         }
-
-        function closeLegalModal() {
-            document.getElementById('legalModal').classList.remove('active');
-        }
     </script>
 </body>
-</html>
+    </html>
+    
